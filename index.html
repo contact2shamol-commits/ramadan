@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>রমজান লাইভ সময়সূচী ২০২৬ 🌙</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Anek+Bangla:wght@400;500;700;800&family=Tiro+Bangla:ital@0;1&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --gold: #FFD700;
+            --gold-soft: rgba(255, 215, 0, 0.2);
+            --dark-overlay: rgba(10, 20, 35, 0.85);
+            --glass-bg: rgba(20, 30, 50, 0.4);
+            --glass-border: rgba(255, 215, 0, 0.15);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Anek Bangla', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            /* Spiritual Mosque Background */
+            background: linear-gradient(var(--dark-overlay), var(--dark-overlay)), 
+                        url('https://images.unsplash.com/photo-1584551246679-0daf3d275d0f?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80') center/cover fixed no-repeat;
+            color: #fff;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* --- Ambient Star Particles --- */
+        #stars-container {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none;
+        }
+        .star {
+            position: absolute; background: #fff; border-radius: 50%;
+            animation: twinkle linear infinite; box-shadow: 0 0 5px #fff;
+        }
+        @keyframes twinkle {
+            0% { opacity: 0.2; transform: translateY(0); }
+            50% { opacity: 1; box-shadow: 0 0 10px var(--gold); }
+            100% { opacity: 0.2; transform: translateY(-20px); }
+        }
+
+        .main-wrapper {
+            position: relative; z-index: 10;
+            flex: 1; display: flex; flex-direction: column;
+        }
+
+        /* --- Header --- */
+        .app-header {
+            padding: 20px 0;
+            text-align: center;
+            border-bottom: 1px solid var(--glass-border);
+            background: rgba(10, 20, 35, 0.5);
+            backdrop-filter: blur(10px);
+        }
+        .app-title {
+            font-family: 'Tiro Bangla', serif;
+            font-size: clamp(1.5rem, 5vw, 2.2rem);
+            color: var(--gold);
+            text-shadow: 0 0 15px rgba(255, 215, 0, 0.4);
+            margin: 0;
+        }
+
+        /* --- Glass Cards --- */
+        .glass-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border: 1px solid var(--glass-border);
+            border-radius: 24px;
+            padding: clamp(20px, 5vw, 35px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+            transition: all 0.4s ease;
+        }
+
+        /* --- Custom Select Dropdowns --- */
+        .custom-select-wrapper {
+            position: relative;
+            margin-bottom: 20px;
+        }
+        .custom-select-wrapper label {
+            display: block; color: #a8b2c1; font-weight: 500; margin-bottom: 8px; font-size: 0.95rem;
+        }
+        .form-select {
+            background-color: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: #fff;
+            border-radius: 16px;
+            padding: 15px 20px;
+            font-size: 1.1rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .form-select:focus {
+            background-color: rgba(255, 255, 255, 0.1);
+            border-color: var(--gold);
+            color: #fff;
+            box-shadow: 0 0 0 4px var(--gold-soft);
+        }
+        .form-select option {
+            background-color: #1a2535; color: #fff;
+        }
+        .form-select:disabled {
+            background-color: rgba(255, 255, 255, 0.02);
+            color: #6c757d; cursor: not-allowed;
+        }
+
+        /* --- Results Area --- */
+        #result-section {
+            display: none;
+            animation: slideUpFade 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+        }
+        @keyframes slideUpFade {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .time-box {
+            background: rgba(0, 0, 0, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 16px;
+            padding: 20px 10px;
+            text-align: center;
+            height: 100%;
+        }
+        .time-label {
+            color: #a8b2c1; font-size: 0.9rem; font-weight: 600; letter-spacing: 0.5px;
+        }
+        .time-value {
+            color: var(--gold); font-size: clamp(1.5rem, 5vw, 2rem); font-weight: 800;
+            margin-top: 5px; text-shadow: 0 0 10px var(--gold-soft);
+            font-family: 'Inter', 'Anek Bangla', sans-serif;
+        }
+
+        /* --- Countdown Timer --- */
+        .countdown-wrapper {
+            margin-top: 30px;
+            padding: 30px 20px;
+            background: linear-gradient(145deg, rgba(255, 215, 0, 0.1), rgba(255, 215, 0, 0.02));
+            border-radius: 24px;
+            border: 1px solid rgba(255, 215, 0, 0.2);
+            text-align: center;
+            box-shadow: inset 0 0 20px rgba(255, 215, 0, 0.05);
+        }
+        .countdown-title {
+            color: #fff; font-size: clamp(1.1rem, 4vw, 1.3rem); font-weight: 700; margin-bottom: 25px;
+        }
+        .timer-grid {
+            display: flex; justify-content: center; align-items: center; gap: clamp(10px, 3vw, 20px);
+        }
+        .timer-block {
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 16px;
+            width: clamp(70px, 20vw, 90px);
+            padding: 15px 0;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+            position: relative;
+            overflow: hidden;
+        }
+        .timer-block::before {
+            content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px;
+            background: var(--gold); opacity: 0.5; box-shadow: 0 0 10px var(--gold);
+        }
+        .digit {
+            font-size: clamp(2rem, 7vw, 3rem); font-weight: 800; color: #fff;
+            text-shadow: 0 0 15px rgba(255, 255, 255, 0.4); line-height: 1;
+        }
+        .unit {
+            font-size: clamp(0.75rem, 2.5vw, 0.85rem); color: var(--gold); font-weight: 600; margin-top: 8px;
+        }
+        .separator {
+            font-size: clamp(2rem, 6vw, 3rem); color: rgba(255, 255, 255, 0.3); font-weight: bold; margin-top: -20px;
+            animation: pulse 1s infinite alternate;
+        }
+        @keyframes pulse { 0% { opacity: 0.3; } 100% { opacity: 1; text-shadow: 0 0 10px var(--gold); } }
+
+        .ramadan-date-badge {
+            display: inline-block; background: rgba(255, 215, 0, 0.15);
+            color: var(--gold); padding: 6px 16px; border-radius: 30px;
+            font-size: 0.9rem; font-weight: 700; margin-top: 25px; border: 1px solid var(--gold-soft);
+        }
+
+        /* --- Footer Styling --- */
+        .footer { 
+            text-align: center; 
+            padding: 25px 15px; 
+            background: rgba(10, 20, 35, 0.7);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-top: 1px solid var(--glass-border);
+            margin-top: auto;
+        }
+        .footer-text {
+            color: #a8b2c1;
+            font-size: 0.9rem;
+            margin-bottom: 5px;
+        }
+        .developer-credit {
+            color: #ffffff;
+            font-size: 1rem;
+            font-weight: 500;
+        }
+        .developer-name {
+            color: var(--gold);
+            font-weight: 800;
+            letter-spacing: 0.5px;
+            text-shadow: 0 0 10px rgba(255, 215, 0, 0.3);
+        }
+    </style>
+</head>
+<body>
+
+    <div id="stars-container"></div>
+
+    <div class="main-wrapper">
+        <header class="app-header">
+            <div class="container">
+                <h1 class="app-title">রমজান লাইভ সময়সূচী ২০২৬</h1>
+            </div>
+        </header>
+
+        <div class="container mt-4 mt-md-5 mb-5">
+            <div class="row justify-content-center mb-4">
+                <div class="col-md-8 col-lg-6">
+                    <div class="glass-card">
+                        <h5 class="fw-bold mb-4 text-center text-white" style="letter-spacing: 0.5px;">আপনার অবস্থান নির্বাচন করুন</h5>
+                        
+                        <div class="custom-select-wrapper">
+                            <label for="division">বিভাগ</label>
+                            <select id="division" class="form-select">
+                                <option value="">-- বিভাগ নির্বাচন করুন --</option>
+                            </select>
+                        </div>
+                        
+                        <div class="custom-select-wrapper mb-0">
+                            <label for="district">জেলা</label>
+                            <select id="district" class="form-select" disabled>
+                                <option value="">-- প্রথমে বিভাগ নির্বাচন করুন --</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="result-section" class="row justify-content-center">
+                <div class="col-md-8 col-lg-7">
+                    
+                    <div class="row g-3">
+                        <div class="col-6">
+                            <div class="time-box">
+                                <div class="time-label" id="label-sehri">আজকের সেহরি হবে</div>
+                                <div class="time-value" id="sehri-time">--:--</div>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="time-box">
+                                <div class="time-label" id="label-iftar">আজকের ইফতার হবে</div>
+                                <div class="time-value" id="iftar-time">--:--</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="countdown-wrapper">
+                        <div class="countdown-title" id="event-name">সময় গণনা চলছে...</div>
+                        
+                        <div class="timer-grid">
+                            <div class="timer-block">
+                                <div class="digit" id="hours">০০</div>
+                                <div class="unit">ঘণ্টা</div>
+                            </div>
+                            <div class="separator">:</div>
+                            <div class="timer-block">
+                                <div class="digit" id="minutes">০০</div>
+                                <div class="unit">মিনিট</div>
+                            </div>
+                            <div class="separator">:</div>
+                            <div class="timer-block">
+                                <div class="digit" id="seconds">০০</div>
+                                <div class="unit">সেকেন্ড</div>
+                            </div>
+                        </div>
+
+                        <div class="ramadan-date-badge" id="ramadan-day-text">--</div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="container">
+            <p class="footer-text">রমজান ২০২৬ | ইসলামিক ফাউন্ডেশন বাংলাদেশ অনুযায়ী</p>
+            <p class="developer-credit mb-0">
+                Development by <span class="developer-name">developer-shamol</span>
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        // --- 0. Generate Star Particles ---
+        const starsContainer = document.getElementById('stars-container');
+        for (let i = 0; i < 40; i++) {
+            let star = document.createElement('div');
+            star.className = 'star';
+            let size = Math.random() * 3 + 1;
+            star.style.width = size + 'px';
+            star.style.height = size + 'px';
+            star.style.left = Math.random() * 100 + '%';
+            star.style.top = Math.random() * 100 + '%';
+            star.style.animationDuration = (Math.random() * 3 + 2) + 's';
+            star.style.animationDelay = Math.random() * 3 + 's';
+            starsContainer.appendChild(star);
+        }
+
+        // --- 1. DATA SOURCE (Dhaka Base Times 2026 - Source: PDF) ---
+        const ramadanSchedule2026 = {
+            "2026-02-19": { sehar: "05:13", iftar: "17:56", day: "১ম রমজান" },
+            "2026-02-20": { sehar: "05:12", iftar: "17:57", day: "২য় রমজান" },
+            "2026-02-21": { sehar: "05:12", iftar: "17:57", day: "৩য় রমজান" },
+            "2026-02-22": { sehar: "05:11", iftar: "17:58", day: "৪র্থ রমজান" },
+            "2026-02-23": { sehar: "05:10", iftar: "17:59", day: "৫ম রমজান" },
+            "2026-02-24": { sehar: "05:09", iftar: "17:59", day: "৬ষ্ঠ রমজান" },
+            "2026-02-25": { sehar: "05:09", iftar: "18:00", day: "৭ম রমজান" },
+            "2026-02-26": { sehar: "05:08", iftar: "18:00", day: "৮ম রমজান" },
+            "2026-02-27": { sehar: "05:07", iftar: "18:01", day: "৯ম রমজান" },
+            "2026-02-28": { sehar: "05:06", iftar: "18:01", day: "১০ম রমজান" },
+            "2026-03-01": { sehar: "05:05", iftar: "18:02", day: "১১তম রমজান" },
+            "2026-03-02": { sehar: "05:05", iftar: "18:02", day: "১২তম রমজান" },
+            "2026-03-03": { sehar: "05:04", iftar: "18:03", day: "১৩তম রমজান" },
+            "2026-03-04": { sehar: "05:04", iftar: "18:03", day: "১৪তম রমজান" },
+            "2026-03-05": { sehar: "05:03", iftar: "18:03", day: "১৫তম রমজান" },
+            "2026-03-06": { sehar: "05:01", iftar: "18:04", day: "১৬তম রমজান" },
+            "2026-03-07": { sehar: "05:00", iftar: "18:04", day: "১৭তম রমজান" },
+            "2026-03-08": { sehar: "04:59", iftar: "18:05", day: "১৮তম রমজান" },
+            "2026-03-09": { sehar: "04:58", iftar: "18:05", day: "১৯তম রমজান" },
+            "2026-03-10": { sehar: "04:57", iftar: "18:06", day: "২০তম রমজান" },
+            "2026-03-11": { sehar: "04:56", iftar: "18:06", day: "২১তম রমজান" },
+            "2026-03-12": { sehar: "04:55", iftar: "18:07", day: "২২তম রমজান" },
+            "2026-03-13": { sehar: "04:54", iftar: "18:07", day: "২৩তম রমজান" },
+            "2026-03-14": { sehar: "04:53", iftar: "18:07", day: "২৪তম রমজান" },
+            "2026-03-15": { sehar: "04:52", iftar: "18:08", day: "২৫তম রমজান" },
+            "2026-03-16": { sehar: "04:51", iftar: "18:08", day: "২৬তম রমজান" },
+            "2026-03-17": { sehar: "04:50", iftar: "18:09", day: "২৭তম রমজান" },
+            "2026-03-18": { sehar: "04:49", iftar: "18:09", day: "২৮তম রমজান" },
+            "2026-03-19": { sehar: "04:48", iftar: "18:10", day: "২৯তম রমজান" },
+            "2026-03-20": { sehar: "04:47", iftar: "18:10", day: "৩০তম রমজান" }
+        };
+
+        // --- 2. DISTRICT OFFSETS ---
+        const locationData = {
+            "ঢাকা": { "ঢাকা": 0, "গাজীপুর": 0, "নারায়ণগঞ্জ": -1, "মুন্সীগঞ্জ": -1, "নরসিংদী": -1, "মানিকগঞ্জ": 1, "টাঙ্গাইল": 2, "ফরিদপুর": 1, "মাদারীপুর": 1, "গোপালগঞ্জ": 1, "রাজবাড়ী": 2, "শরীয়তপুর": -1, "কিশোরগঞ্জ": -2, "নেত্রকোনা": -2 },
+            "চট্টগ্রাম": { "চট্টগ্রাম": -5, "কক্সবাজার": -6, "বান্দরবান": -6, "খাগড়াছড়ি": -5, "রাঙ্গামাটি": -6, "নোয়াখালী": -4, "ফেনী": -4, "লক্ষ্মীপুর": -3, "কুমিল্লা": -2, "চাঁদপুর": -2, "ব্রাহ্মণবাড়িয়া": -2 },
+            "সিলেট": { "সিলেট": -6, "সুনামগঞ্জ": -5, "মৌলভীবাজার": -5, "হবিগঞ্জ": -4 },
+            "রাজশাহী": { "রাজশাহী": 6, "চাঁপাইনবাবগঞ্জ": 7, "নাটোর": 5, "নওগাঁ": 5, "পাবনা": 4, "সিরাজগঞ্জ": 3, "বগুড়া": 4, "জয়পুরহাট": 4 },
+            "রংপুর": { "রংপুর": 6, "দিনাজপুর": 7, "পঞ্চগড়": 8, "ঠাকুরগাঁও": 8, "নীলফামারী": 7, "কুড়িগ্রাম": 5, "লালমনিরহাট": 5, "গাইবান্ধা": 5 },
+            "খুলনা": { "খুলনা": 5, "বাগেরহাট": 4, "সাতক্ষীরা": 6, "যশোর": 6, "মাগুরা": 4, "নড়াইল": 4, "ঝিনাইদহ": 5, "চুয়াডাঙ্গা": 6, "মেহেরপুর": 7, "কুষ্টিয়া": 5 },
+            "বরিশাল": { "বরিশাল": 1, "পটুয়াখালী": 1, "ভোলা": -1, "পিরোজপুর": 2, "বরগুনা": 2, "ঝালকাঠি": 2 },
+            "ময়মনসিংহ": { "ময়মনসিংহ": 0, "জামালপুর": 2, "শেরপুর": 2, "নেত্রকোনা": -2 }
+        };
+
+        // --- 3. DOM Logic & Listeners ---
+        const divisionSelect = document.getElementById('division');
+        const districtSelect = document.getElementById('district');
+        const resultSection = document.getElementById('result-section');
+        
+        let timerInterval = null;
+        let currentOffset = null;
+
+        // Populate Divisions
+        for (let div in locationData) {
+            let option = document.createElement('option');
+            option.value = div; option.textContent = div;
+            divisionSelect.appendChild(option);
+        }
+
+        // Handle Division Change
+        divisionSelect.addEventListener('change', function() {
+            districtSelect.innerHTML = '<option value="">-- জেলা নির্বাচন করুন --</option>';
+            if (this.value) {
+                districtSelect.disabled = false;
+                for (let dist in locationData[this.value]) {
+                    let option = document.createElement('option');
+                    option.value = locationData[this.value][dist];
+                    option.textContent = dist;
+                    districtSelect.appendChild(option);
+                }
+            } else {
+                districtSelect.disabled = true;
+                resultSection.style.display = 'none';
+                clearInterval(timerInterval);
+            }
+        });
+
+        // Handle District Change
+        districtSelect.addEventListener('change', function() {
+            if (this.value !== "") {
+                currentOffset = parseInt(this.value);
+                resultSection.style.display = 'block';
+                startTimer();
+                window.scrollTo({ top: resultSection.offsetTop - 20, behavior: 'smooth' });
+            } else {
+                resultSection.style.display = 'none';
+                clearInterval(timerInterval);
+            }
+        });
+
+        // --- 4. UTILITIES ---
+        function toBanglaNum(num) {
+            const bengaliDigits = { 0: '০', 1: '১', 2: '২', 3: '৩', 4: '৪', 5: '৫', 6: '৬', 7: '৭', 8: '৮', 9: '৯' };
+            return num.toString().split('').map(n => bengaliDigits[n] || n).join('');
+        }
+
+        function formatTimeAMPM(hour, min) {
+            let ampm = hour >= 12 ? 'PM' : 'AM';
+            let h = hour % 12;
+            h = h ? h : 12; 
+            let m = min < 10 ? '0' + min : min;
+            return `${toBanglaNum(h)}:${toBanglaNum(m)} <span style="font-size:0.6em; opacity:0.8">${ampm}</span>`;
+        }
+
+        function getDhakaDateString(timestamp) {
+            const formatter = new Intl.DateTimeFormat('en-US', { timeZone: 'Asia/Dhaka', year: 'numeric', month: '2-digit', day: '2-digit' });
+            const parts = formatter.formatToParts(new Date(timestamp));
+            let y, m, d;
+            parts.forEach(p => {
+                if(p.type === 'year') y = p.value;
+                if(p.type === 'month') m = p.value;
+                if(p.type === 'day') d = p.value;
+            });
+            return `${y}-${m}-${d}`;
+        }
+
+        function calculateAbsoluteTime(dateStr, baseTimeStr, offsetMinutes) {
+            let [baseH, baseM] = baseTimeStr.split(':').map(Number);
+            let totalMins = baseM + offsetMinutes;
+            let finalH = baseH + Math.floor(totalMins / 60);
+            let finalM = totalMins % 60;
+            if (finalM < 0) { finalM += 60; finalH -= 1; }
+            
+            const isoString = `${dateStr}T${String(finalH).padStart(2,'0')}:${String(finalM).padStart(2,'0')}:00+06:00`;
+            return { timestamp: new Date(isoString).getTime(), hour: finalH, minute: finalM };
+        }
+
+        // --- 5. CORE ENGINE (Smart State Switching) ---
+        function startTimer() {
+            if(timerInterval) clearInterval(timerInterval);
+            updateCountdown(); 
+            timerInterval = setInterval(updateCountdown, 1000);
+        }
+
+        function updateCountdown() {
+            if(currentOffset === null) return;
+            
+            const nowTs = new Date().getTime();
+            const todayStr = getDhakaDateString(nowTs);
+            const tomorrowStr = getDhakaDateString(nowTs + 24 * 60 * 60 * 1000);
+
+            const todaySchedule = ramadanSchedule2026[todayStr];
+            const tomorrowSchedule = ramadanSchedule2026[tomorrowStr];
+
+            if (!todaySchedule && !tomorrowSchedule) {
+                document.getElementById('event-name').innerText = "রমজান মাস শেষ বা শুরু হয়নি";
+                document.getElementById('hours').innerText = "০০"; document.getElementById('minutes').innerText = "০০"; document.getElementById('seconds').innerText = "০০";
+                document.getElementById('ramadan-day-text').innerText = "";
+                return;
+            }
+
+            let todaySehri = null, todayIftar = null, tomorrowSehri = null, tomorrowIftar = null;
+
+            if (todaySchedule) {
+                todaySehri = calculateAbsoluteTime(todayStr, todaySchedule.sehar, currentOffset);
+                todayIftar = calculateAbsoluteTime(todayStr, todaySchedule.iftar, currentOffset);
+            }
+            if (tomorrowSchedule) {
+                tomorrowSehri = calculateAbsoluteTime(tomorrowStr, tomorrowSchedule.sehar, currentOffset);
+                tomorrowIftar = calculateAbsoluteTime(tomorrowStr, tomorrowSchedule.iftar, currentOffset);
+            }
+
+            let targetTime = null;
+            let eventName = "";
+            let displayState = ""; 
+
+            // Logic to determine Next Event
+            if (todaySchedule && nowTs < todaySehri.timestamp) {
+                targetTime = todaySehri.timestamp;
+                eventName = "আজকের সেহরি হতে বাকি";
+                displayState = "today";
+            } else if (todaySchedule && nowTs < todayIftar.timestamp) {
+                targetTime = todayIftar.timestamp;
+                eventName = "আজকের ইফতার হতে বাকি";
+                displayState = "today";
+            } else if (tomorrowSchedule) {
+                targetTime = tomorrowSehri.timestamp;
+                eventName = "আগামীকাল সেহরি হতে বাকি";
+                displayState = "tomorrow";
+            } else {
+                document.getElementById('event-name').innerText = "রমজানের সকল সময় শেষ";
+                return;
+            }
+
+            // SMART UPDATE: Change Card contents based on the state
+            if(displayState === "today") {
+                document.getElementById('label-sehri').innerText = "আজকের সেহরি হবে";
+                document.getElementById('label-iftar').innerText = "আজকের ইফতার হবে";
+                document.getElementById('sehri-time').innerHTML = formatTimeAMPM(todaySehri.hour, todaySehri.minute);
+                document.getElementById('iftar-time').innerHTML = formatTimeAMPM(todayIftar.hour, todayIftar.minute);
+                document.getElementById('ramadan-day-text').innerText = `(আজ ${todaySchedule.day})`;
+            } else if (displayState === "tomorrow") {
+                document.getElementById('label-sehri').innerText = "আগামীকাল সেহরি হবে";
+                document.getElementById('label-iftar').innerText = "আগামীকাল ইফতার হবে";
+                document.getElementById('sehri-time').innerHTML = formatTimeAMPM(tomorrowSehri.hour, tomorrowSehri.minute);
+                document.getElementById('iftar-time').innerHTML = formatTimeAMPM(tomorrowIftar.hour, tomorrowIftar.minute);
+                document.getElementById('ramadan-day-text').innerText = `(আগামীকাল ${tomorrowSchedule.day})`;
+            }
+
+            // Calculate Difference
+            const diff = targetTime - nowTs;
+            const h = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const m = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+            const s = Math.floor((diff % (1000 * 60)) / 1000);
+
+            document.getElementById('event-name').innerText = eventName;
+            document.getElementById('hours').innerText = toBanglaNum(h < 10 ? '0' + h : h);
+            document.getElementById('minutes').innerText = toBanglaNum(m < 10 ? '0' + m : m);
+            document.getElementById('seconds').innerText = toBanglaNum(s < 10 ? '0' + s : s);
+        }
+    </script>
+</body>
+</html>
